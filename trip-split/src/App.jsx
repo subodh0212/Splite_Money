@@ -6,7 +6,7 @@ import { play } from './sound.js'
 const APP_NAME = 'Paisa Split Karo Re 💸'
 
 // Put your real repo here so friends can download the app from the share message.
-const APP_URL = 'https://github.com/subodh0212/trip-split/releases/latest'
+const APP_URL = 'https://github.com/subodh0212/Splite_Money/releases/latest'
 
 const loadMe = () => { try { return JSON.parse(localStorage.getItem('me') || 'null') } catch { return null } }
 

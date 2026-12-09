@@ -1,8 +1,8 @@
 // Files live in public/sounds/. If a file is missing, a short synthesized beep plays instead.
 const FILES = {
-  happy: { src: 'sounds/happy.mp3', ms: 3000, notes: [523, 659, 784, 1047] },
-  ghee: { src: 'sounds/ghee.mp3', ms: 2000, notes: [300, 200] },
-  aaa: { src: 'sounds/aaa.mp3', ms: 3000, notes: [900, 1100, 900, 1100, 900] }
+  happy: { src: 'sounds/happy.mp3', ms: 5000, notes: [523, 659, 784, 1047] },
+  ghee: { src: 'sounds/ghee.mp3', ms: 0, notes: [300, 200] },
+  aaa: { src: 'sounds/aaa.mp3', ms: 0, notes: [900, 1100, 900, 1100, 900] }
 }
 
 function beep(notes) {
@@ -22,6 +22,6 @@ function beep(notes) {
 export function play(kind) {
   const f = FILES[kind]
   const a = new Audio(f.src)
-  a.play().then(() => setTimeout(() => a.pause(), f.ms)).catch(() => beep(f.notes))
+  a.play().then(() => { if (f.ms) setTimeout(() => a.pause(), f.ms) }).catch(() => beep(f.notes))
   a.onerror = () => beep(f.notes)
 }
