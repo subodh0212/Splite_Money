@@ -8,6 +8,9 @@ permissions:
 jobs:
   apk:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: trip-split
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,15 +22,15 @@ jobs:
       - run: npx cap add android
       - run: npx cap sync android
       - run: ./gradlew assembleDebug
-        working-directory: android
+        working-directory: trip-split/android
       - uses: actions/upload-artifact@v4
         with:
           name: PaisaSplitKaro-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: trip-split/android/app/build/outputs/apk/debug/app-debug.apk
       - run: cp android/app/build/outputs/apk/debug/app-debug.apk PaisaSplitKaro.apk
       - name: Publish public download link
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
           name: Paisa Split Karo Re (latest)
-          files: PaisaSplitKaro.apk
+          files: trip-split/PaisaSplitKaro.apk
